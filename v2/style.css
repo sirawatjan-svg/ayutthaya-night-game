@@ -1,0 +1,344 @@
+/* ธีม "ผสม" (ค.): คืนเดือนหงาย กรอบทองลายไทย ป้ายซุ้มสีชาด กระดาษสา ปุ่มทอง */
+:root {
+  --gold: #f2b63d; --gold-lt: #ffe9a0; --gold-dk: #b9781c; --cream: #fbf0d5; --ink: #2a1838; --wine: #9c2238; --wine-dk: #6d1028;
+  --panel: rgba(24, 17, 56, .9); --line: #6a54a4; --green: #1d6a5a;
+  --goldgrad: linear-gradient(#ffe9a0, #f2b63d 52%, #b9781c);
+  /* ลายกนกมุมกรอบ (หันได้ 4 ทิศ) */
+  --c1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23b9781c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 35C3 13 13 3 35 3M3 35q12-2 12-14q-9-2-8 6M35 3q-2 12-14 12q-2-9 6-8M11 11q10 2 14 14q-14-2-14-14'/%3E%3C/svg%3E");
+  --c2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23b9781c' stroke-width='2' stroke-linecap='round'%3E%3Cg transform='matrix(-1 0 0 1 40 0)'%3E%3Cpath d='M3 35C3 13 13 3 35 3M3 35q12-2 12-14q-9-2-8 6M35 3q-2 12-14 12q-2-9 6-8M11 11q10 2 14 14q-14-2-14-14'/%3E%3C/g%3E%3C/svg%3E");
+  --c3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23b9781c' stroke-width='2' stroke-linecap='round'%3E%3Cg transform='matrix(1 0 0 -1 0 40)'%3E%3Cpath d='M3 35C3 13 13 3 35 3M3 35q12-2 12-14q-9-2-8 6M35 3q-2 12-14 12q-2-9 6-8M11 11q10 2 14 14q-14-2-14-14'/%3E%3C/g%3E%3C/svg%3E");
+  --c4: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23b9781c' stroke-width='2' stroke-linecap='round'%3E%3Cg transform='matrix(-1 0 0 -1 40 40)'%3E%3Cpath d='M3 35C3 13 13 3 35 3M3 35q12-2 12-14q-9-2-8 6M35 3q-2 12-14 12q-2-9 6-8M11 11q10 2 14 14q-14-2-14-14'/%3E%3C/g%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+body { font-family: Sarabun, sans-serif; color: var(--cream); background: #0d0b25; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; }
+#sky { position: fixed; inset: 0; z-index: -1; background: #0d0b25 center bottom / cover no-repeat; }
+.view { padding: 12px 12px calc(24px + env(safe-area-inset-bottom)); }
+.narrow { max-width: 430px; margin: 0 auto; }
+.wide-wrap { max-width: 1200px; margin: 0 auto; }
+.center { text-align: center; }
+h1, h2, h3 { line-height: 1.4; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ---------- ปุ่มหกเหลี่ยมทอง ---------- */
+.btn { --bg: #2b2160; --edge: var(--gold-dk); --fg: var(--cream); display: block; width: 100%; margin-top: 12px; padding: 14px 24px; font-weight: 700; font-size: 17px; color: var(--fg); background: none; border: 0; position: relative; isolation: isolate; }
+.btn::before, .btn::after { content: ''; position: absolute; z-index: -1; clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%); }
+.btn::before { inset: 0; background: var(--edge); }
+.btn::after { inset: 2px 3px; background: var(--bg); }
+.btn.gold { --bg: var(--goldgrad); --edge: #fff0c0; --fg: #3a1608; filter: drop-shadow(0 4px 0 #7a4a0c); }
+.btn.gold:active { transform: translateY(3px); filter: drop-shadow(0 1px 0 #7a4a0c); }
+.btn.ghost { --bg: rgba(30, 22, 70, .95); }
+.btn:disabled { filter: grayscale(.85) brightness(.65); cursor: default; }
+.btn.wide { max-width: 430px; margin: 18px auto 0; }
+.link { background: var(--panel); border: 1px solid var(--gold-dk); border-radius: 99px; padding: 6px 16px; font-size: 13px; color: var(--cream); }
+.leave { margin-top: 18px; color: #ffc4c4; border-color: #a04656; }
+
+#join-code, #join-name, #host-name { width: 100%; padding: 12px 14px; margin-top: 10px; border-radius: 10px; border: 2px solid var(--gold-dk); background: #fffaf0; color: var(--ink); font-size: 17px; }
+input::placeholder { color: #8a7a92; }
+
+/* ---------- การ์ดกระดาษสา กรอบทอง ลายมุม ---------- */
+.card { display: block; width: 100%; position: relative; margin-top: 14px; padding: 24px 20px; text-align: center; color: var(--ink); border: 4px solid var(--gold); border-radius: 14px; box-shadow: 0 10px 30px #0008, inset 0 0 0 3px var(--cream), inset 0 0 0 4.5px var(--wine);
+  background: var(--c1) left 9px top 9px / 30px no-repeat, var(--c2) right 9px top 9px / 30px no-repeat, var(--c3) left 9px bottom 9px / 30px no-repeat, var(--c4) right 9px bottom 9px / 30px no-repeat, linear-gradient(#fff6df, #f0dcb0); }
+.card p { line-height: 1.7; }
+.card h2 { font-size: 21px; margin-bottom: 8px; color: var(--wine); }
+.card h3 { font-size: 14px; margin: 14px 0 6px; text-align: left; color: var(--wine); }
+
+/* ป้ายซุ้มสีชาด */
+.ribbon { display: block; width: fit-content; min-width: 210px; max-width: 100%; margin: 14px auto -26px; position: relative; z-index: 2; padding: 20px 34px 6px; text-align: center; font: 700 28px/1.6 Charm, serif; color: #ffe9ae; background: var(--gold); isolation: isolate;
+  clip-path: polygon(50% 0, 58% 17%, 76% 25%, 100% 34%, 94% 100%, 6% 100%, 0 34%, 24% 25%, 42% 17%); }
+.ribbon::after { content: ''; position: absolute; inset: 3px; z-index: -1; background: linear-gradient(#c22f45, var(--wine-dk)); clip-path: polygon(50% 0, 58% 17%, 76% 25%, 100% 34%, 94% 100%, 6% 100%, 0 34%, 24% 25%, 42% 17%); }
+.ribbon + .card { padding-top: 40px; margin-top: 0; }
+
+/* ---------- หน้าแรก ---------- */
+.title { font: 700 clamp(46px, 14vw, 68px)/1.45 Charm, serif; color: var(--gold-lt); text-align: center; margin-top: 3vh; text-shadow: 0 3px 0 #4a1030, 0 0 2px #4a1030, 0 0 34px #000c; }
+.title small { display: block; width: fit-content; margin: 8px auto 0; padding: 3px 28px; font: 600 16px Sarabun, sans-serif; color: var(--gold-lt); background: #1a1236; text-shadow: none; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
+
+/* ---------- สร้างห้อง / เข้าร่วม ---------- */
+.label { margin-top: 6px; font-weight: 700; }
+.small { font-size: 13px; color: #6a5578; margin-top: 8px; }
+.seg { display: flex; gap: 8px; margin: 8px 0 14px; }
+.seg button { flex: 1; padding: 9px 0; border-radius: 10px; border: 2px solid var(--line); background: #fffaf0; color: var(--ink); }
+.seg button[aria-pressed=true] { background: var(--goldgrad); border-color: var(--gold-dk); font-weight: 700; }
+.check { display: flex; gap: 10px; align-items: center; justify-content: center; font-weight: 600; }
+.check input { width: 20px; height: 20px; accent-color: var(--wine); }
+.err { color: #b0162c; font-weight: 700; margin-top: 8px; min-height: 1.6em; }
+.stage { height: 260px; margin-top: 12px; border-radius: 120px 120px 12px 12px; border: 3px solid var(--gold); background: radial-gradient(circle at 50% 30%, #ffeab5 0 58px, #6b3b77 59px, #2b1f5c 60%, #14103a); overflow: hidden; }
+.stage img { height: 100%; width: 100%; object-fit: contain; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { width: 42px; height: 42px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--line); }
+.pic { width: 82px; padding: 4px 0; border-radius: 12px; border: 2px solid var(--line); background: #2b2160; color: var(--cream); font-size: 12px; }
+.pic img { display: block; width: 74px; height: 64px; margin: 0 auto; object-fit: contain; }
+.sw[aria-pressed=true] { box-shadow: 0 0 0 4px var(--wine); }
+.pic[aria-pressed=true] { border-color: var(--gold); box-shadow: 0 0 0 3px var(--wine); }
+
+/* ---------- แถบบน ---------- */
+.bar { position: sticky; top: 6px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; max-width: 1200px; margin: 0 auto; padding: 9px 14px; border-radius: 12px; background: var(--panel); border: 2px solid var(--gold-dk); box-shadow: 0 6px 16px #0006; }
+.bar b { color: var(--gold-lt); }
+.clock { font-variant-numeric: tabular-nums; color: #fff; font-weight: 700; margin-left: 8px; background: var(--wine); border-radius: 99px; padding: 1px 10px; font-size: 14px; }
+.clock:empty { display: none; }
+.dead-tag { margin-left: 8px; font-size: 12px; background: #4a4460; padding: 2px 8px; border-radius: 99px; }
+.peek-btn { flex: none; padding: 8px 14px; border-radius: 99px; border: 2px solid var(--gold-lt); color: #fff; background: linear-gradient(#c22f45, var(--wine-dk)); font-weight: 700; font-size: 13px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+#peek { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; background: #0a0820f5; pointer-events: none; overflow: hidden; }
+#peek .rolebox { max-width: 360px; }
+.stall { max-width: 430px; margin: 10px auto 0; text-align: center; background: #7a1f2e; padding: 8px; border-radius: 10px; font-size: 14px; }
+
+/* ---------- การ์ดอาชีพ ---------- */
+.rolebox { width: 100%; }
+.roleart { height: min(33vh, 300px); margin-top: 10px; display: flex; justify-content: center; background: radial-gradient(circle at 50% 46%, #ffeab5 0, #ffdf9a 28%, #c8696a40 29%, transparent 60%); }
+.roleart img { height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 8px 8px #0009); }
+.rolebox .ribbon { margin-top: -4px; font-size: 34px; }
+.card.role .big { font-size: 18px; font-weight: 700; display: flex; gap: 12px; align-items: center; justify-content: center; text-align: left; }
+.card.role .goal { margin-top: 10px; padding-top: 8px; border-top: 1.5px solid #c4922f; color: var(--green); font-weight: 700; }
+.card.role .mates { margin-top: 6px; font-weight: 700; color: var(--wine); }
+.checks { margin-top: 6px; font-size: 15px; }
+.ico { flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #2b1f5c; border: 3px solid var(--gold); }
+.ico svg { width: 68%; height: 68%; fill: none; stroke: #ffe9a0; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.card.flip { min-height: 330px; font-size: 18px; color: var(--cream); margin-top: 24px;
+  background: var(--c1) left 9px top 9px / 34px no-repeat, var(--c2) right 9px top 9px / 34px no-repeat, var(--c3) left 9px bottom 9px / 34px no-repeat, var(--c4) right 9px bottom 9px / 34px no-repeat, repeating-linear-gradient(45deg, #7a1630 0 14px, #6d1028 14px 28px); box-shadow: 0 10px 30px #0008, inset 0 0 0 3px var(--gold-dk); }
+.card.flip h2 { font: 700 34px/1.6 Charm, serif; color: var(--gold-lt); }
+.card.flip .moonmark { display: block; width: 84px; height: 84px; margin: 6px auto 12px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffdf0, #ffeab5 60%, #f5cd80); box-shadow: 0 0 40px #ffe2a0aa; }
+.bad { color: #c01830; } .good { color: #137a48; }
+
+/* ---------- กระดานผู้เล่น ---------- */
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin-top: 12px; }
+.who { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 7px 3px 4px; border-radius: 40px 40px 12px 12px; border: 2px solid var(--gold-dk); background: linear-gradient(#3a2c74, #1a1242); color: var(--cream); font-size: 13px; }
+.who .av { width: 100%; max-width: 62px; aspect-ratio: 138 / 172; }
+.who span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who em { font-style: normal; font-size: 11px; color: var(--gold-lt); max-width: 100%; text-align: center; line-height: 1.4; }
+.who b { position: absolute; top: -6px; right: -4px; min-width: 26px; height: 26px; line-height: 22px; border-radius: 99px; background: var(--wine); color: #fff; border: 2px solid var(--gold-lt); font-size: 13px; }
+.who.sel { border-color: var(--gold-lt); background: linear-gradient(#c22f45, var(--wine-dk)); box-shadow: 0 0 0 3px var(--gold), 0 0 18px #ffd47aaa; }
+.who.me { border-style: dashed; }
+.who.dead { filter: grayscale(1) brightness(.55); }
+.card .board { display: flex; flex-wrap: wrap; justify-content: center; }
+.card .board .who { width: 112px; }
+
+.q { width: fit-content; max-width: 100%; margin: 16px auto 0; text-align: center; font-size: 19px; color: var(--gold-lt); background: #1a1236; padding: 6px 26px; clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%); }
+.hint, .fact { text-align: center; font-size: 14px; margin-top: 8px; line-height: 1.7; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; }
+.stick { position: sticky; bottom: 8px; padding-top: 4px; z-index: 3; }
+.myself { text-align: center; margin-top: 8px; }
+.myself .av { height: 230px; filter: drop-shadow(0 8px 8px #000a); }
+.myself h2 { width: fit-content; margin: 0 auto 6px; padding: 2px 24px; background: #1a1236; color: var(--gold-lt); border-radius: 99px; border: 1px solid var(--gold-dk); }
+.myself .btn { display: inline-block; width: auto; margin: 4px; padding: 8px 28px; font-size: 14px; }
+.code { font-size: 46px; font-weight: 700; letter-spacing: 6px; color: var(--wine); }
+#qr { display: flex; justify-content: center; margin: 8px 0; }
+#qr img, #qr canvas { background: #fff; padding: 8px; border-radius: 10px; }
+
+/* ---------- จอกลาง ---------- */
+.lobby { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 18px; align-items: start; margin-top: 6px; }
+.mix { margin-top: 10px; font-size: 14px; font-weight: 700; }
+.big-title { width: fit-content; max-width: 100%; margin: 20px auto 0; text-align: center; font: 700 clamp(28px, 4.4vw, 50px)/1.7 Charm, serif; color: var(--gold-lt); background: #1a1236ee; padding: 0 46px; clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 28px 100%, 0 50%); }
+.big-sub { width: fit-content; max-width: 800px; margin: 8px auto 0; text-align: center; font-size: clamp(15px, 2vw, 20px); background: var(--panel); border: 1px solid var(--gold-dk); border-radius: 12px; padding: 8px 18px; line-height: 1.7; }
+#v-screen .board { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+#v-screen .who .av { max-width: 76px; }
+@media (max-width: 720px) { .lobby { grid-template-columns: 1fr; } }
+
+/* ---------- ฉากเปลี่ยนช่วง ---------- */
+#curtain { position: fixed; inset: 0; z-index: 28; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; animation: curtain 2s ease forwards; }
+#curtain.night { background: radial-gradient(circle at 50% 40%, #3c2a63, #0d0b25 70%); }
+#curtain.day { background: radial-gradient(circle at 50% 40%, #ffd98a, #3f86b8 70%); }
+#curtain.wine { background: radial-gradient(circle at 50% 40%, #9c2238, #20081a 70%); }
+#curtain i { width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffdf0, #ffeab5 60%, #f5cd80); box-shadow: 0 0 60px 14px #ffe2a088; animation: rise 1.6s cubic-bezier(.2, .8, .3, 1) both; }
+#curtain.day i { background: radial-gradient(circle, #fff 0, #ffe27a 55%, #ffb23c); }
+#curtain p { font: 700 40px/1.8 Charm, serif; color: #fff; text-shadow: 0 3px 10px #000a; margin-top: 16px; padding: 0 20px; }
+@keyframes curtain { 0% { opacity: 0 } 12%, 76% { opacity: 1 } 100% { opacity: 0; visibility: hidden } }
+@keyframes rise { from { transform: translateY(70px) scale(.8) } to { transform: none } }
+
+/* ---------- วิธีเล่น / สรุปเกม / แจ้งเตือน ---------- */
+#help { position: fixed; inset: 0; z-index: 25; overflow-y: auto; padding: 0 12px 30px; background: #0a0820f2; }
+.help-card { max-width: 440px; margin-left: auto; margin-right: auto; }
+.help-card ol { text-align: left; padding-left: 22px; line-height: 1.8; }
+.help-role { display: flex; gap: 10px; align-items: center; text-align: left; margin-top: 10px; }
+.help-role p { line-height: 1.5; font-size: 15px; }
+.help-role b { filter: brightness(.62) saturate(1.3); }
+.help-role small { color: var(--green); font-weight: 600; }
+.recap { max-width: 520px; margin-left: auto; margin-right: auto; text-align: left; }
+.recap h2 { text-align: center; }
+.recap p { display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px solid #c4922f55; line-height: 1.6; }
+.recap span { flex: none; width: 48px; color: var(--wine); font-weight: 700; }
+.recap i { flex: 1; min-width: 0; font-style: normal; }
+.win { max-width: 520px; margin-left: auto; margin-right: auto; }
+#toast { position: fixed; left: 50%; bottom: 24px; z-index: 30; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--cream); color: var(--ink); border: 2px solid var(--gold); padding: 10px 18px; border-radius: 99px; font-weight: 700; transition: .2s; max-width: 92vw; width: max-content; text-align: center; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+#fatal { margin: 10px; padding: 10px; border-radius: 10px; background: #7a1f2e; text-align: center; }
+
+/* ---------- เอฟเฟกต์ ---------- */
+.sound-home { margin-top: 14px; }
+.clock.hurry { background: #e0454f; animation: hurry .5s ease infinite alternate; }
+@keyframes hurry { to { transform: scale(1.3); } }
+#curtain small { display: block; font-size: 17px; color: #fff; opacity: .9; text-shadow: 0 2px 8px #000a; padding: 0 20px; }
+#curtain { animation-duration: 2.2s; }
+.rolebox .roleart { animation: artIn .7s cubic-bezier(.2, 1.2, .4, 1) both; }
+.rolebox .ribbon, .rolebox .card { animation: upIn .5s .25s ease both; }
+@keyframes artIn { from { opacity: 0; transform: scale(.6) rotateY(90deg); } }
+@keyframes upIn { from { opacity: 0; transform: translateY(18px); } }
+.who.sel { animation: pop .25s ease; }
+@keyframes pop { 50% { transform: scale(1.09); } }
+.fallen .who { position: relative; animation: drop .6s cubic-bezier(.2, 1.3, .4, 1) both; }
+.fallen .who:nth-child(2) { animation-delay: .25s; } .fallen .who:nth-child(3) { animation-delay: .5s; }
+.fallen .who::after { content: ''; }
+.fallen[data-stamp="สิ้นชีพ"] .who::after { content: 'สิ้นชีพ'; }
+.fallen[data-stamp="ขับออก"] .who::after { content: 'ขับออก'; }
+.fallen .who::after { position: absolute; left: 50%; top: 38%; white-space: nowrap; font-weight: 700; font-size: 15px; color: #fff; background: #b0162cee; border: 2px solid #fff; border-radius: 6px; padding: 0 8px; transform: translate(-50%, -50%) rotate(-14deg); animation: stamp .45s .9s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes drop { from { opacity: 0; transform: translateY(-40px) scale(1.15); } }
+@keyframes stamp { from { opacity: 0; transform: translate(-50%, -50%) rotate(-14deg) scale(2.6); } }
+.stage-board .board { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+.stage-board .who { width: 170px; font-size: 18px; }
+#v-screen .stage-board .who .av { max-width: 140px; }
+.card.saved { animation: glow 1.4s ease 2; }
+@keyframes glow { 50% { box-shadow: 0 0 40px 10px #4fdf9acc, inset 0 0 0 3px var(--cream), inset 0 0 0 4.5px var(--wine); } }
+.petals { position: fixed; inset: 0; z-index: 26; pointer-events: none; overflow: hidden; }
+.petals i { position: absolute; top: -20px; aspect-ratio: 1; border-radius: 70% 0 70% 0; animation: fall linear forwards; }
+@keyframes fall { to { transform: translate(40px, 108vh) rotate(540deg); } }
+.twinkle { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+/* ---------- จอฉายหน้าห้อง: อ่านได้จากหลังห้อง ---------- */
+#v-screen .bar, #v-screen .wide-wrap { max-width: 1760px; }
+#v-screen .bar { font-size: 22px; padding: 6px 16px; }
+#v-screen .clock { font-size: 30px; padding: 0 18px; vertical-align: middle; }
+#v-screen .bar .link { font-size: 14px; }
+#v-screen .board { grid-template-columns: repeat(auto-fit, var(--tile, 92px)); justify-content: center; }
+#v-screen .who { width: var(--tile, 92px); font-size: clamp(13px, calc(var(--tile, 92px) * .15), 28px); }
+#v-screen .who .av, #v-screen .stage-board .who .av { max-width: calc(var(--tile, 92px) - 18px); }
+#v-screen .who em { font-size: .84em; }
+#v-screen .who b { min-width: 1.9em; height: 1.9em; line-height: 1.65em; font-size: 1em; }
+#v-screen .stage-board .board { margin-top: 16px; }
+#v-screen .big-title { margin-top: 10px; }
+#v-screen .big-sub { font-size: clamp(18px, 1.9vw, 30px); max-width: 1000px; }
+#v-screen .hint { font-size: clamp(15px, 1.4vw, 22px); }
+#v-screen .card.join { padding: 34px 18px 16px; }
+#v-screen .card.join .code { line-height: 1.3; }
+#v-screen .card.join .btn { margin-top: 6px; }
+#v-screen .card.join .small { margin-top: 0; }
+#v-screen .card.join .row { margin-top: 10px; }
+#v-screen .card.join .leave { margin-top: 0; }
+#v-screen .row .link { color: var(--cream); }
+#v-screen .row .leave { color: #ffc4c4; }
+#v-screen #qr { margin: 4px 0; cursor: zoom-in; }
+#v-screen #qr img, #v-screen #qr canvas { width: clamp(180px, 31vh, 340px); height: auto; }
+#v-screen #qr.zoom { position: fixed; inset: 0; z-index: 27; margin: 0; align-items: center; background: #0a0820f5; cursor: zoom-out; }
+#v-screen #qr.zoom img, #v-screen #qr.zoom canvas { width: 84vmin; padding: 24px; }
+.lobby { grid-template-columns: minmax(280px, 26vw) 1fr; }
+@media (max-width: 720px) { .lobby { grid-template-columns: 1fr; } }
+
+/* ตราประทับอยู่บนผม ไม่บังหน้า */
+.fallen .who::after { top: 15%; font-size: 1.05em; }
+.card.gone { color: var(--cream); background: linear-gradient(#8e1f34, #4a0d1c); animation: shake .6s ease; }
+.card.gone h2 { color: var(--gold-lt); font: 700 30px/1.7 Charm, serif; }
+@keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.who.r-enemy { border-color: #ff6b7c; background: linear-gradient(#8e1f34, #3d0b18); }
+.who.r-mad em { color: #dcbcff; } .who.r-doctor em { color: #8df3c4; } .who.r-noble em { color: #ffd98a; } .who.r-enemy em { color: #ffd0d5; font-weight: 700; } .who.r-serf em { color: #cfc6e6; }
+.myself .btn { padding: 8px 20px; }
+
+/* ---------- แชท (ห้องออนไลน์) ---------- */
+.bar-btns { display: flex; gap: 6px; flex: none; }
+.chat-btn { padding: 8px 14px; border-radius: 99px; border: 2px solid var(--gold); background: #2b2160; font-weight: 700; font-size: 13px; }
+.chat-btn b, #chat-tabs b { display: inline-block; min-width: 20px; padding: 0 5px; border-radius: 99px; background: #e0454f; color: #fff; font-size: 12px; }
+#chat { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: flex; flex-direction: column; height: 72vh; height: min(72dvh, 620px); max-width: 520px; margin: 0 auto; background: #17112ffa; border: 2px solid var(--gold-dk); border-bottom: 0; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px #000a; }
+.chat-head { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+#chat-tabs { display: flex; gap: 6px; overflow-x: auto; }
+#chat-tabs button { white-space: nowrap; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: none; font-size: 14px; }
+#chat-tabs button[aria-pressed=true] { background: var(--goldgrad); color: #3a1608; font-weight: 700; border-color: var(--gold-lt); }
+#chat-close { flex: none; }
+#chat-list { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px; overscroll-behavior: contain; }
+.msg { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+.msg .av { flex: none; width: 34px; height: 42px; border-radius: 17px 17px 8px 8px; background: #3a2c74; }
+.msg div { max-width: 78%; padding: 5px 12px 7px; border-radius: 4px 14px 14px 14px; background: #2f2663; line-height: 1.5; overflow-wrap: anywhere; }
+.msg b { display: block; font-size: 12px; color: var(--gold-lt); }
+.msg.mine { flex-direction: row-reverse; }
+.msg.mine div { background: #7d2038; border-radius: 14px 4px 14px 14px; }
+.sys { margin: 8px auto; text-align: center; font-size: 13px; color: var(--gold-lt); background: #0d0b25; border-radius: 99px; padding: 4px 12px; width: fit-content; max-width: 100%; }
+#chat-closed { padding: 14px; text-align: center; color: #cfc6e6; border-top: 1px solid var(--line); }
+#chat-quick { display: flex; gap: 6px; overflow-x: auto; padding: 6px 10px; flex: none; }
+#chat-quick button { white-space: nowrap; padding: 7px 14px; border-radius: 99px; border: 1.5px solid var(--gold-dk); background: #241a55; font-size: 14px; }
+#chat-form { display: flex; gap: 8px; padding: 6px 10px calc(10px + env(safe-area-inset-bottom)); }
+#chat-input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 99px; border: 2px solid var(--gold-dk); background: #fffaf0; color: var(--ink); font-size: 16px; }
+.send { flex: none; padding: 0 22px; border-radius: 99px; border: 2px solid var(--gold-lt); background: var(--goldgrad); color: #3a1608; font-weight: 700; }
+body.chatting #v-play { padding-bottom: 74vh; }
+body.chatting .stick { position: static; }
+.feed { max-width: 900px; margin: 10px auto 0; padding: 6px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: clamp(16px, 1.6vw, 24px); line-height: 1.6; }
+.feed b { color: var(--gold-lt); margin-right: 8px; }
+.feed .sys { margin: 2px auto; font-size: .85em; }
+
+.dead-tag { white-space: nowrap; display: inline-block; }
+.chat-btn, .peek-btn { white-space: nowrap; }
+
+/* ---------- หน้าแรก: ฉากอลังการ ---------- */
+#grand { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+#grand > svg { width: 100%; height: 100%; display: block; }
+#grand > svg.g-top { position: absolute; top: 0; left: 0; height: auto; }
+#v-home { padding: 0 12px; height: 100vh; height: 100dvh; overflow-y: auto; }
+#v-home .narrow { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#v-home .title { margin: 0; line-height: 1.4; text-shadow: none; filter: drop-shadow(0 4px 0 #5a1030) drop-shadow(0 0 26px #000d); }
+#v-home .title span { display: block; padding: .18em .2em .06em; margin: -.14em 0 -.06em; line-height: 1.5; background: linear-gradient(#fffbe0 28%, #ffd769 52%, #e09a28 74%, #ffe9a0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#v-home .title small { padding: .2em 2.4em; border-block: 2px solid var(--gold); background: linear-gradient(90deg, #6d1028, #9c2238, #6d1028); }
+.cast { display: flex; justify-content: center; align-items: flex-end; }
+.cast figure { display: flex; flex-direction: column; align-items: center; animation: breathe 4.5s ease-in-out infinite; }
+.cast img { aspect-ratio: 236 / 440; filter: drop-shadow(0 0 3px #ffd88a) drop-shadow(0 12px 12px #000a); }
+.cast .c-enemy img { filter: drop-shadow(0 0 4px #ff6a6a) drop-shadow(0 0 26px #e0303a) drop-shadow(0 12px 12px #000a); }
+.cast figcaption { position: relative; text-align: center; white-space: nowrap; font-family: Charm, serif; font-weight: 700; color: #3a1608; background: var(--goldgrad); }
+.cast .c-enemy figcaption { color: #fff0d0; background: linear-gradient(#c22f45, #6d1028); }
+#v-home .sound-home { position: fixed; top: 14px; right: 18px; z-index: 1; }
+
+/* แนวนอน: โน้ตบุ๊ก โปรเจกเตอร์ แท็บเล็ต มือถือหมุนนอน */
+@media (orientation: landscape) {
+  #v-home .narrow { max-width: 1100px; padding: 1vh 0; }
+  #v-home .title { font-size: clamp(42px, 14vh, 150px); }
+  #v-home .title small { margin: 1.2vh auto 0; font-size: clamp(13px, 2.6vh, 28px); }
+  .cast { gap: clamp(4px, 1.6vw, 34px); margin-top: 1vh; }
+  .cast img { height: min(36vh, 27vw, 440px); }
+  .cast .c-enemy img { height: min(41vh, 30vw, 500px); }
+  .cast figcaption { min-width: 7em; margin-top: -2px; padding: .44em 18px 0; font-size: clamp(12px, 2.6vh, 28px); line-height: 1.7; clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); }
+  .home-btns { display: flex; justify-content: center; align-items: center; gap: 18px; width: 100%; margin-top: 2.4vh; }
+  .home-btns .btn { width: min(280px, 27vw); margin: 0; padding-block: clamp(7px, 1.9vh, 22px); font-size: clamp(15px, 2.6vh, 28px); }
+  #v-home #back-row { display: flex; gap: 12px; }
+  #v-home #back-row .btn { width: auto; margin-top: 1.2vh; }
+}
+/* แนวตั้ง: มือถือ — ตัวละครยืนซ้อนกันเป็นกลุ่ม ศัตรูอยู่หน้าสุด */
+@media (orientation: portrait) {
+  #v-home .narrow { max-width: 460px; padding: 44px 0 12px; }
+  #v-home .title { font-size: clamp(46px, 14.5vw, 76px); }
+  #v-home .title small { margin: 2px auto 0; font-size: clamp(14px, 4.2vw, 20px); }
+  .cast { width: 100%; margin-top: 8px; }
+  .cast figure { flex: 1 1 0; min-width: 0; position: relative; }
+  .cast figure img { width: 136%; max-width: none; height: auto; max-height: 30vh; object-fit: contain; object-position: bottom; }
+  .cast .c-doctor, .cast .c-noble { z-index: 2; }
+  .cast .c-enemy { z-index: 3; }
+  .cast .c-enemy img { width: 160%; max-height: 34vh; }
+  .cast figcaption { width: calc(100% - 3px); margin-top: -2px; padding: .3em 2px 0; font-size: clamp(13px, 3.8vw, 18px); line-height: 1.7; border-radius: 99px; }
+  .home-btns { width: 100%; max-width: 360px; margin-top: 6px; }
+  .home-btns .btn { margin-top: 10px; padding-block: 12px; }
+  #v-home .sound-home { top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); right: 10px; position: static; margin-top: 10px; }
+}
+@keyframes breathe { 50% { transform: translateY(-7px); } }
+.g-tw { animation: gTw 3.6s ease-in-out infinite; }
+@keyframes gTw { 50% { opacity: .15; } }
+.g-glow { animation: gGlow 3.2s ease-in-out infinite; }
+@keyframes gGlow { 50% { opacity: .62; } }
+.g-flame { animation: gFlame .9s ease-in-out infinite; }
+@keyframes gFlame { 40% { transform: scale(.82, 1.18) skewX(5deg); } 70% { transform: scale(1.1, .9) skewX(-4deg); } }
+.g-fw { opacity: 0; animation: gFw 6.5s ease-out infinite; }
+@keyframes gFw { 0% { opacity: 0; transform: scale(.1); } 6% { opacity: 1; } 24% { opacity: .9; transform: scale(1); } 42%, 100% { opacity: 0; transform: scale(1.14) translateY(14px); } }
+.g-drift { animation: gDrift 60s ease-in-out infinite alternate; }
+@keyframes gDrift { from { translate: -40px; } to { translate: 90px; } }
+.g-ripple { animation: gRipple 4s ease-in-out infinite; }
+@keyframes gRipple { 50% { translate: 22px; opacity: .1; } }
+.g-boat { animation: gBoat 75s linear infinite; animation-delay: -20s; }
+@keyframes gBoat { from { transform: translateX(-620px); } to { transform: translateX(1660px); } }
+.g-row { animation: gRow 2.2s ease-in-out infinite; }
+@keyframes gRow { 50% { transform: rotate(16deg); } }
+.g-bob { animation: gBob 4s ease-in-out infinite; }
+@keyframes gBob { 50% { transform: translate(5px, -5px) rotate(3deg); } }
+.g-sway { animation: gSway 5s ease-in-out infinite; }
+@keyframes gSway { 50% { transform: rotate(4deg); } }
+.g-fly { animation: gFly 8s ease-in-out infinite; }
+@keyframes gFly { 0%, 100% { transform: translate(0, 0); opacity: .2; } 30% { transform: translate(18px, -26px); opacity: 1; } 65% { transform: translate(-16px, -12px); opacity: .7; } }
+/* แท็บเล็ตแนวตั้ง */
+@media (orientation: portrait) and (min-width: 600px) {
+  #v-home .narrow { max-width: 620px; }
+  #v-home .title { font-size: 100px; }
+  .cast figcaption { font-size: 22px; }
+}
+.g-boat-p { animation: gBoatP 48s linear infinite; animation-delay: -18s; }
+@keyframes gBoatP { from { transform: translateX(-540px); } to { transform: translateX(640px); } }
