@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ค่ำคืนว้าวุ่น</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23ffd47a'/><circle cx='68' cy='38' r='34' fill='%231a1440'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<div id="sky"></div>
+<p id="fatal" hidden></p>
+<script>
+addEventListener('error', function (e) {
+  var t = e.target, script = t && t.tagName === 'SCRIPT';
+  if (!script && !e.message) return; // ฟอนต์/รูปโหลดพลาดไม่นับ
+  var b = document.getElementById('fatal'); b.hidden = false;
+  b.textContent = 'เกมมีปัญหา ลองรีเฟรชหน้านี้ (' + (script ? 'โหลดไฟล์ไม่ครบ ตรวจอินเทอร์เน็ต' : e.message) + ')';
+}, true);
+</script>
+
+<section class="view" id="v-home" hidden>
+  <div id="grand" aria-hidden="true"></div>
+  <div class="narrow center">
+    <h1 class="title"><span>ค่ำคืนว้าวุ่น</span><small>ในเมืองอยุธยา</small></h1>
+    <div class="cast" id="cast"></div>
+    <div class="home-btns">
+      <button class="btn gold" id="btn-go-join">เข้าร่วมเกม</button>
+      <button class="btn ghost" id="btn-go-create">สร้างห้อง</button>
+      <button class="btn ghost" data-help>วิธีเล่น</button>
+    </div>
+    <button class="link sound-home" data-sound>เสียง</button>
+    <div id="back-row"></div>
+  </div>
+</section>
+
+<section class="view" id="v-create" hidden>
+  <div class="narrow">
+    <div class="ribbon">สร้างห้อง</div>
+    <div class="card">
+      <p class="label">เล่นกันที่ไหน</p>
+      <div class="seg"><button data-online="0" aria-pressed="true">ห้องเดียวกัน</button><button data-online="1" aria-pressed="false">ออนไลน์ (มีแชท)</button></div>
+      <p class="label">เวลาคุยตอนกลางวัน</p>
+      <div class="seg"><button data-day="60" aria-pressed="false">1 นาที</button><button data-day="90" aria-pressed="true">1.5 นาที</button><button data-day="150" aria-pressed="false">2.5 นาที</button><button data-day="240" aria-pressed="false">4 นาที</button></div>
+      <label class="check"><input type="checkbox" id="play-too"> ฉันเล่นด้วย (ไม่มีคนคุมเกม)</label>
+      <div id="host-name-row" hidden><input id="host-name" maxlength="14" placeholder="ชื่อของคุณ" autocomplete="off"></div>
+      <p class="small">ไม่ติ๊ก = เครื่องนี้เป็นจอกลางสำหรับฉายหรือแชร์จอให้ทุกคนดู ไม่ว่าแบบไหน เครื่องนี้ต้องเปิดค้างไว้ตลอดเกม</p>
+      <button class="btn gold" id="btn-create-go">สร้างห้อง</button>
+      <button class="btn ghost" data-home>ย้อนกลับ</button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-join" hidden>
+  <div class="narrow">
+    <div class="ribbon" id="join-title">เข้าร่วมเกม</div>
+    <div class="card">
+      <div id="join-fields">
+        <input id="join-code" inputmode="numeric" maxlength="6" placeholder="รหัสห้อง 6 หลัก" autocomplete="off">
+        <input id="join-name" maxlength="14" placeholder="ชื่อของคุณ" autocomplete="off">
+      </div>
+      <div class="stage" id="pick-preview"></div>
+      <div id="pick-rows"></div>
+      <button class="btn ghost" id="btn-random">สุ่มชุดให้</button>
+      <button class="btn gold" id="btn-join-go">เข้าเมือง</button>
+      <p class="err" id="join-err" role="alert"></p>
+      <button class="btn ghost" data-home>ย้อนกลับ</button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-play" hidden>
+  <header class="bar">
+    <div><b id="play-phase"></b> <span class="clock" id="play-clock"></span><span class="dead-tag" id="play-dead" hidden>ถูกกำจัด</span></div>
+    <div class="bar-btns"><button class="chat-btn" id="btn-chat" hidden>แชท</button><button class="peek-btn" id="btn-peek" hidden>กดค้าง ดูอาชีพ</button></div>
+  </header>
+  <p class="stall" id="play-stall" hidden>เกมหยุดรอเครื่องผู้สร้างห้อง ให้เปิดหน้าจอเครื่องนั้นไว้</p>
+  <div class="narrow" id="play-body"></div>
+  <div class="narrow center" id="host-bar" hidden><button class="link" id="btn-skip-play">ข้ามเวลา</button> <button class="link" id="btn-abort-play">ยกเลิกรอบนี้</button> <button class="link" data-sound>เสียง</button></div>
+  <div id="peek" hidden></div>
+  <aside id="chat" hidden aria-label="แชท">
+    <div class="chat-head"><div id="chat-tabs"></div><button type="button" class="link" id="chat-close">พับแชท</button></div>
+    <div id="chat-list"></div>
+    <p id="chat-closed" hidden></p>
+    <div id="chat-quick"></div>
+    <form id="chat-form" autocomplete="off"><input id="chat-input" maxlength="100" placeholder="พิมพ์ข้อความ" enterkeyhint="send"><button class="send" type="submit">ส่ง</button></form>
+  </aside>
+</section>
+
+<section class="view" id="v-screen" hidden>
+  <header class="bar">
+    <div><b id="screen-phase"></b> <span class="clock" id="screen-clock"></span></div>
+    <div><span id="screen-code"></span> <button class="link" data-sound>เสียง</button> <button class="link" id="btn-skip-screen">ข้ามเวลา</button> <button class="link" id="btn-abort-screen">ยกเลิกรอบนี้</button></div>
+  </header>
+  <div class="wide-wrap" id="screen-body"></div>
+</section>
+
+<div id="help" hidden>
+  <div class="ribbon">วิธีเล่น</div>
+  <div class="card help-card">
+    <ol>
+      <li><b>กลางคืน</b> ทุกคนก้มดูมือถือ แตะเลือกหนึ่งคน (ทุกอาชีพแตะเหมือนกัน)</li>
+      <li><b>รุ่งเช้า</b> ดูว่าใครถูกกำจัด</li>
+      <li><b>กลางวัน</b> คุยกันหาว่าใครเป็นศัตรู</li>
+      <li><b>ลงมติ</b> ขับคนที่สงสัยออกจากเมือง</li>
+      <li><b>เล่นออนไลน์</b> คุยกันในปุ่ม "แชท" กลางคืนลานเมืองเงียบ ศัตรูมีแชทลับ คนที่ถูกกำจัดคุยกันเองในห้องวิญญาณ</li>
+    </ol>
+    <div id="help-roles"></div>
+    <p class="small">คนที่ถูกกำจัดแล้วห้ามบอกใบ้ แต่ทายได้ว่าคืนนี้ใครจะโดน</p>
+    <button class="btn gold" data-close-help>เข้าใจแล้ว</button>
+  </div>
+</div>
+
+<div id="curtain" hidden></div>
+<div id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/config.js?v=12"></script>
+<script src="js/net.js?v=12"></script>
+<script src="js/rules.js?v=12"></script>
+<script src="js/avatar.js?v=12"></script>
+<script src="js/scene.js?v=12"></script>
+<script src="js/music.js?v=12"></script>
+<script src="js/sound.js?v=12"></script>
+<script src="js/fx.js?v=12"></script>
+<script src="js/engine.js?v=12"></script>
+<script src="js/grand.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
+<script src="js/play.js?v=12"></script>
+<script src="js/chat.js?v=12"></script>
+<script src="js/screen.js?v=12"></script>
+</body>
+</html>
